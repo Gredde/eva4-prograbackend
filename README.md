@@ -22,18 +22,6 @@ deje las migraciones incluidas en el proyecto. una vez iniciado el servidor pued
 
 en linux puedo crear el entorno con `python3.12 -m venv .venv` y ejecutar los comandos con `.venv/bin/python`.
 
-## usuarios de prueba
-
-cree tres cuentas para comprobar los distintos permisos que solicita la evaluacion.
-
-| usuario | rol | contrasena del hosting |
-|---|---|---|
-| admin_demo | administrador | demo1 |
-| supervisor_demo | supervisor | demo2 |
-| vendedor_demo | vendedor | demo3 |
-
-en local la contrasena inicial de las tres cuentas es `FerreDemo2026!`. para generar estos usuarios ejecuto `seed_demo` con el modo de desarrollo activo.
-
 ## funcionamiento
 
 - productos: registro, consulta, modificacion y eliminacion de productos, categorias y proveedores.
@@ -76,6 +64,8 @@ para comprobar la configuracion de django y el funcionamiento del codigo ejecute
 ## hosting
 
 publique el proyecto en pythonanywhere pues me permite mantener sqlite y trabajar con django sin tener que configurar un servidor desde cero.
+
+https://bsagredo.pythonanywhere.com/
 
 prepare un entorno virtual con python 3.12, instale las dependencias y configure wsgi junto con las variables `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` y `DJANGO_SSL_REDIRECT=0`.
 
