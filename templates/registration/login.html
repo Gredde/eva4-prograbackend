@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel login-card">
+<div class="brand dark">Ferre<span>POS</span>
+</div>
+<p class="muted">Sistema de ventas e inventario · EVA4</p>
+<h1>Iniciar sesión</h1>
+<form method="post" class="fields">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn btn-primary w-100">Ingresar</button>
+</form>
+</section>
+{% endblock %}
+

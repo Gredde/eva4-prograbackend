@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading">
+<h1>Reporte de ventas</h1><a class="btn btn-primary" href="?{{ export_params }}&export=csv">Exportar CSV</a>
+</div>
+<div class="metrics">
+<div class="panel metric"><span>Total ventas completadas</span><strong>${{ total }}</strong>
+</div>
+<div class="panel metric"><span>Transacciones completadas</span><strong>{{ cantidad }}</strong>
+</div>
+</div>
+<section class="panel">{% include 'core/venta_filtros.html' %}<p class="muted">Se exportan todos los registros que coinciden con el filtro.</p>{% include 'core/venta_tabla.html' %}</section>
+{% endblock %}
+

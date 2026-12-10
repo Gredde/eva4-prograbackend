@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Usuarios</h1>
+<section class="panel">
+<h2>Crear cuenta</h2>
+<form method="post" class="fields form-panel">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Crear usuario</button>
+</form>
+</section>
+<section class="panel">
+<h2>Cuentas registradas</h2>
+<table class="table">
+<thead>
+<tr><th>Usuario</th><th>Nombre</th><th>Rol</th>
+</tr>
+</thead>
+<tbody>{% for u in pagina %}<tr><td>{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{% if u.is_superuser %}Administrador{% else %}{% for g in u.groups.all %}{{ g.name }} {% empty %}Sin rol{% endfor %}{% endif %}</td>
+</tr>{% endfor %}</tbody>
+</table>{% include 'core/paginacion.html' %}</section>
+{% endblock %}
+

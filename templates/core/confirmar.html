@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Eliminar registro</h1>
+<section class="panel">
+<p>¿Eliminar <strong>{{ obj }}</strong>? Esta operación no se puede deshacer.</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Confirmar eliminación</button> {% if tipo == 'productos' %}<a class="btn btn-outline-secondary" href="{% url 'productos' %}">Cancelar</a>{% else %}<a class="btn btn-outline-secondary" href="{% url 'catalogo' tipo %}">Cancelar</a>{% endif %}</form>
+</section>
+{% endblock %}
+

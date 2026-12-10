@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading">
+<h1>Venta {{ venta.folio }}</h1><a href="{% url 'ventas' %}" class="btn btn-outline-secondary">Volver</a>
+</div>
+<section class="panel">
+<h2>Detalle de venta</h2>
+<p>Fecha: {{ venta.fecha|date:'d/m/Y H:i' }} · Vendedor: {{ venta.vendedor }}<br>Pago: {{ venta.get_medio_pago_display }} · Estado: {{ venta.get_estado_display }}</p>
+<table class="table">
+<thead>
+<tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th>
+</tr>
+</thead>
+<tbody>{% for d in venta.detalles.all %}<tr><td>{{ d.producto.nombre }}</td><td>{{ d.cantidad }}</td><td>${{ d.precio_unitario }}</td><td>${{ d.subtotal }}</td>
+</tr>{% endfor %}</tbody>
+</table>
+<div class="total"><span>Total</span><strong>${{ venta.total }}</strong>
+</div>{% if venta.motivo_anulacion %}<p>Motivo: {{ venta.motivo_anulacion }}</p>{% endif %}<div class="acciones-venta">{% if venta.estado == 'PENDIENTE' %}<form method="post" action="{% url 'venta_confirmar' venta.pk %}">{% csrf_token %}<button class="btn btn-primary">Confirmar venta pendiente</button>
+</form>{% endif %}{% if es_gestor and venta.estado != 'ANULADA' %}<hr>
+<form class="fields" method="post" action="{% url 'venta_anular' venta.pk %}">{% csrf_token %}<label for="motivo">Motivo de anulación</label><input id="motivo" name="motivo" maxlength="250" required><button class="btn btn-danger">Anular venta</button>
+</form>{% endif %}</div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Importar productos desde Excel</h1>
+<section class="panel form-panel">
+<p>Descarga la plantilla y agrega los productos sin cambiar los encabezados. El stock se registra después en Inventario. Si una fila tiene errores, no se importa el archivo.</p>
+<p><a class="btn btn-outline-secondary" href="{% url 'plantilla' %}">Descargar plantilla XLSX</a>
+</p>
+<form method="post" enctype="multipart/form-data" class="fields">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Importar archivo</button>
+</form>
+</section>
+{% endblock %}
+

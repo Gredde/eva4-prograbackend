@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ titulo }}</h1>
+<section class="panel form-panel">
+<form method="post" class="fields">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Guardar</button>{% if volver %}<a class="btn btn-outline-secondary" href="{% url volver %}">Cancelar</a>{% else %}<a class="btn btn-outline-secondary" href="{% url 'catalogo' tipo %}">Cancelar</a>{% endif %}</form>
+</section>
+{% endblock %}
+

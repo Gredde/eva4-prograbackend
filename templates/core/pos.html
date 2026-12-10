@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<div class="heading">
+<div>
+<h1>Punto de venta</h1>
+<p>Busca por nombre o escanea el código de barras.</p>
+</div>
+</div>
+<div class="pos-layout">
+<section class="panel"><label for="search">Buscar producto</label><input id="search" class="search" placeholder="Código de barras o nombre" autofocus autocomplete="off">
+<div id="products" class="product-grid">
+</div>
+</section>
+<section class="panel">
+<h2>Carrito</h2>
+<div id="cart">
+</div>
+<div class="total"><span>Total</span><strong id="total">$0</strong>
+</div>
+<form method="post" id="sale-form" class="fields">{% csrf_token %}<input type="hidden" name="carrito" id="carrito"><label for="payment">Medio de pago</label><select name="pago" id="payment">{% for value,label in pagos %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select><button class="btn btn-primary w-100" name="accion" value="confirmar" id="confirm" disabled>Confirmar venta</button><button class="btn btn-outline-secondary w-100" name="accion" value="pendiente" id="pending" disabled>Guardar pendiente</button>
+</form>
+<p class="muted">El precio y el stock se verifican al guardar la venta.</p>
+</section>
+</div>{{ catalog|json_script:'catalog-data' }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/pos.js' %}">
+</script>
+{% endblock %}
+

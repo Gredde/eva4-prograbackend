@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading">
+<div>
+<h1>Panel principal</h1>
+<p>Resumen de las operaciones registradas.</p>
+</div><a class="btn btn-primary" href="{% url 'pos' %}">+ Nueva venta</a>
+</div>
+<div class="metrics">{% for label,value in stats %}<article class="panel metric"><span>{{ label }}</span><strong>{{ value }}</strong>
+</article>{% endfor %}</div>
+<section class="panel">
+<h2>Ventas completadas de los últimos 7 días</h2>
+<div id="chart" class="chart"><canvas id="salesChart" aria-label="Ventas de los últimos siete días"></canvas>
+</div>{{ labels|json_script:'chart-labels' }}{{ values|json_script:'chart-values' }}</section>
+<section class="panel">
+<h2>Ventas recientes</h2>
+<div class="table-responsive">
+<table class="table">
+<thead>
+<tr><th>Folio</th><th>Vendedor</th><th>Fecha</th><th>Total</th><th>Estado</th>
+</tr>
+</thead>
+<tbody>{% for v in recientes %}<tr><td><a href="{% url 'venta_detalle' v.pk %}">{{ v.folio }}</a></td><td>{{ v.vendedor }}</td><td>{{ v.fecha|date:'d/m/Y H:i' }}</td><td>${{ v.total }}</td><td><span class="state {{ v.estado }}">{{ v.get_estado_display }}</span></td>
+</tr>{% empty %}<tr><td colspan="5">Sin ventas registradas.</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+</script>
+<script>const labels=JSON.parse(document.getElementById('chart-labels').textContent),values=JSON.parse(document.getElementById('chart-values').textContent);if(window.Chart){new Chart(document.getElementById('salesChart'),{type:'bar',data:{labels,datasets:[{label:'Ventas CLP',data:values,backgroundColor:'#c77721',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}})}else{document.getElementById('chart').textContent=labels.map((l,i)=>l+': $'+values[i]).join(' | ')}</script>
+{% endblock %}
+

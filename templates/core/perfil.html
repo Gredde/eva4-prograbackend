@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Mi perfil</h1>
+<section class="panel form-panel">
+<p>Usuario: <strong>{{ user.username }}</strong> · Rol: <strong>{{ rol }}</strong>
+</p>
+<form method="post" class="fields">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Actualizar perfil</button> <a class="btn btn-outline-secondary" href="{% url 'password_change' %}">Cambiar contraseña</a>
+</form>
+</section>
+{% endblock %}
+
